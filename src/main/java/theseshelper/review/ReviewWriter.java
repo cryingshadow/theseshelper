@@ -100,6 +100,7 @@ public abstract class ReviewWriter {
                 writer.write(ReviewWriter.SPELLING_ERROR_TEXT);
                 writer.write("wurden.");
             }
+            writer.write("\n");
             break;
         case BONUS:
             writer.write("Es wurde");
@@ -351,7 +352,7 @@ public abstract class ReviewWriter {
         }
         if (review.additionalTotalText() != null && !review.additionalTotalText().isBlank()) {
             writer.write(review.additionalTotalText());
-            writer.write("\n");
+            writer.write("\n\n");
         }
         if (review.hasUnusedCriterion()) {
             writer.write("\\footnote{\\textcolor{red}{Nicht alle Kriterien wurden bewertet!}}\n\n");

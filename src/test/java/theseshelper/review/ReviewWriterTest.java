@@ -102,8 +102,11 @@ public class ReviewWriterTest {
             Assert.assertEquals(reader.readLine(), "\\section{Gesamtbeurteilung}");
             Assert.assertEquals(reader.readLine(), "War toll, daher Bonus.");
             Assert.assertEquals(reader.readLine(), "Es wurde 1 Bonuspunkt gewährt.");
+            Assert.assertEquals(reader.readLine(), "Nu is gut.");
             Assert.assertEquals(reader.readLine(), "Insgesamt wurde 1 Punkt erreicht und das Gesamturteil lautet:");
             Assert.assertEquals(reader.readLine(), "\\begin{center}{\\large\\textbf{5{,}0}}\\end{center}");
+            Assert.assertEquals(reader.readLine(), "");
+            Assert.assertEquals(reader.readLine(), "Schlusswort.");
             Assert.assertEquals(reader.readLine(), "");
             Assert.assertEquals(reader.readLine(), "\\vspace*{5ex}");
             Assert.assertEquals(reader.readLine(), "");

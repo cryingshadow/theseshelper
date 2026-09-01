@@ -14,6 +14,7 @@ public class ReviewFinisher {
         new Result(
             ReviewEvaluator.evaluate(review),
             ReviewEvaluator.toGrade(review),
+            result.special(),
             result.givennames(),
             result.familynames(),
             result.title(),

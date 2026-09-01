@@ -7,6 +7,7 @@ import java.util.*;
 public record Result(
     Integer points,
     String thesisgrade,
+    SpecialCondition special,
     String givennames,
     String familynames,
     String title,
@@ -80,6 +81,7 @@ public record Result(
         return new Result(
             this.points(),
             this.thesisgrade(),
+            this.special(),
             this.givennames(),
             this.familynames(),
             this.title(),

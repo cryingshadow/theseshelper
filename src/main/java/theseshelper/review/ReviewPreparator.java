@@ -103,7 +103,11 @@ public abstract class ReviewPreparator {
     }
 
     private static void createTextFileIfNotExists(final File resultFile) throws IOException, InterruptedException {
-        if (Arrays.stream(resultFile.getParentFile().list()).filter(name -> name.endsWith(".pdf")).count() != 1) {
+        final Result fileContent = Result.create(resultFile);
+        if (
+            (fileContent.thesisgrade() != null && !fileContent.thesisgrade().isBlank())
+            || Arrays.stream(resultFile.getParentFile().list()).filter(name -> name.endsWith(".pdf")).count() != 1
+        ) {
             return;
         }
         final File pdf =

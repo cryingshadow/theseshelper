@@ -3,6 +3,7 @@ package theseshelper;
 import java.io.*;
 import java.nio.file.*;
 import java.time.*;
+import java.time.temporal.*;
 import java.util.*;
 import java.util.logging.*;
 
@@ -14,7 +15,7 @@ public class UnfinishedSubmissions extends ArrayList<TopicSubmission> {
         return Arrays.stream(resultFile.getParentFile().list()).anyMatch(file -> file.toLowerCase().matches(".*pdf"));
     }
 
-    private final Date today;
+    private final Date yesterday;
 
     public UnfinishedSubmissions(final File root, final List<Integer> years) throws IOException {
         this();
@@ -27,7 +28,7 @@ public class UnfinishedSubmissions extends ArrayList<TopicSubmission> {
     }
 
     private UnfinishedSubmissions() {
-        this.today = Date.from(Instant.now());
+        this.yesterday = Date.from(Instant.now().minus(1, ChronoUnit.DAYS));
     }
 
     public void write() {
@@ -37,7 +38,7 @@ public class UnfinishedSubmissions extends ArrayList<TopicSubmission> {
         final Map<String, Map<String, UnfinishedSubmissions>> colloquia =
             new TreeMap<String, Map<String, UnfinishedSubmissions>>();
         for (final TopicSubmission submission : this) {
-            if (this.hasColloquiumPending(this.today, submission)) {
+            if (this.hasColloquiumPending(submission)) {
                 if (!colloquia.containsKey(submission.location())) {
                     colloquia.put(submission.location(), new TreeMap<String, UnfinishedSubmissions>());
                 }
@@ -121,10 +122,10 @@ public class UnfinishedSubmissions extends ArrayList<TopicSubmission> {
         );
     }
 
-    private boolean hasColloquiumPending(final Date today, final TopicSubmission submission) {
+    private boolean hasColloquiumPending(final TopicSubmission submission) {
         return
             !submission.type().startsWith("Praxisarbeiten")
-            && (submission.colloquium().isEmpty() || today.before(submission.colloquium().get()));
+            && (submission.colloquium().isEmpty() || this.yesterday.before(submission.colloquium().get()));
     }
 
     private boolean isUnfinished(
@@ -138,7 +139,7 @@ public class UnfinishedSubmissions extends ArrayList<TopicSubmission> {
             && !due.isBlank()
             && (!type.startsWith("Praxisarbeiten") || grade.isEmpty())
             && (grade.isEmpty() || !"5,0".equals(grade.get()))
-            && (colloquiumDate.isEmpty() || this.today.before(colloquiumDate.get()));
+            && (colloquiumDate.isEmpty() || this.yesterday.before(colloquiumDate.get()));
     }
 
     private void processResultFile(final File resultFile) throws IOException {

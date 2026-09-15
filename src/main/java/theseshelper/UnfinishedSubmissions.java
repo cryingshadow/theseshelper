@@ -59,7 +59,11 @@ public class UnfinishedSubmissions extends ArrayList<TopicSubmission> {
                 System.out.print("SUBMITTED");
             } else {
                 registered.merge(submission.type(), 1, Integer::sum);
-                System.out.print("REGISTERED");
+                if (this.yesterday.after(submission.due())) {
+                    System.out.print("DUE");
+                } else {
+                    System.out.print("REGISTERED");
+                }
             }
             System.out.print("): ");
             System.out.print(submission.studentGivenNames());

@@ -274,7 +274,7 @@ public abstract class ReviewWriter {
             writer.write("}};\n");
             writer.write("\\node (title2) [right=4 of title.north east,anchor=north west] {");
             writer.write("\\begin{minipage}{5cm}\\begin{center}");
-            writer.write(review.otherReviewer());
+            writer.write(review.otherReviewer().orElse("\\phantom{Iq}"));
             writer.write("\\end{center}\\end{minipage}};\n");
             writer.write("\\node (statement) [above=3 of title2] {\\begin{minipage}{0.4\\textwidth}\\begin{center}");
             writer.write("Als Zweitgutachter stimme ich dem Gutachten des Erstgutachters zu.");

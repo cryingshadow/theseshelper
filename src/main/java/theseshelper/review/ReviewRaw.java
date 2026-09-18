@@ -45,7 +45,7 @@ public record ReviewRaw(
             this.signature(),
             this.restricted(),
             this.tworeviewers(),
-            this.otherreviewer(),
+            Optional.ofNullable(this.otherreviewer()),
             this.goal(),
             this.contributions(),
             this.evaluationgroups() == null ?

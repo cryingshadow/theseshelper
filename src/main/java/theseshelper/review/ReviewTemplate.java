@@ -68,7 +68,7 @@ public abstract class ReviewTemplate {
             "../../../../../Bilder/signature.png",
             false,
             false,
-            resultFile.optionalOtherReviewer().get(),
+            resultFile.optionalOtherReviewer(),
             "Die Arbeit verfolgt",
             List.of("Beitrag"),
             ReviewTemplate.selectEvaluationGroups(thesisType),

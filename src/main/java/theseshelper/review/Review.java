@@ -19,7 +19,7 @@ public record Review(
     String signature,
     Boolean restricted,
     Boolean twoReviewers,
-    String otherReviewer,
+    Optional<String> otherReviewer,
     String goal,
     List<String> contributions,
     List<ReviewEvaluationGroup> evaluationGroups,
@@ -111,7 +111,7 @@ public record Review(
             this.signature(),
             this.restricted(),
             this.twoReviewers(),
-            this.otherReviewer(),
+            this.otherReviewer().orElse(null),
             this.goal(),
             this.contributions(),
             this.evaluationGroups() == null ?

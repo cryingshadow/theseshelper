@@ -47,11 +47,13 @@ public abstract class ReviewTemplate {
 
     private static final List<ReviewEvaluation> VALUE =
         List.of(
-            new ReviewEvaluation("effort", BigFraction.TWO),
-            new ReviewEvaluation("relevance", BigFraction.TWO),
+            new ReviewEvaluation("effort", new BigFraction(3)),
+            new ReviewEvaluation("relevance", BigFraction.ONE),
+            new ReviewEvaluation("relevancereason", BigFraction.ONE),
+            new ReviewEvaluation("relevancequantify", BigFraction.ONE),
             new ReviewEvaluation("innovativeness", BigFraction.ONE),
-            new ReviewEvaluation("level", BigFraction.ONE),
-            new ReviewEvaluation("applicability", BigFraction.TWO),
+            new ReviewEvaluation("level", BigFraction.TWO),
+            new ReviewEvaluation("applicability", new BigFraction(3)),
             new ReviewEvaluation("value", BigFraction.TWO)
         );
 

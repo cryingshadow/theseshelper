@@ -210,9 +210,9 @@ public abstract class ReviewTemplate {
         switch (thesisType) {
         case BA:
         case PA:
-            return "BA 4.1";
+            return "BA 4.2";
         case MA:
-            return "MA 4.1";
+            return "MA 4.2";
         default:
             throw new IllegalArgumentException("No version known for argument " + thesisType.title + "!");
         }

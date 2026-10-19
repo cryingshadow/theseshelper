@@ -13,6 +13,8 @@ public abstract class ReviewPreparator {
 
     private static final String FINISH = "finish.sh";
 
+    private static final String POINTS = "points.sh";
+
     private static final String TEXT = "text.txt";
 
     public static void prepare(final File root, final int year) throws IOException, InterruptedException {
@@ -26,6 +28,7 @@ public abstract class ReviewPreparator {
     private static void createCompileFilesIfNotExist(final File jsonFile) throws IOException {
         final File compileFile = jsonFile.toPath().getParent().resolve(ReviewPreparator.COMPILE).toFile();
         final File finishFile = jsonFile.toPath().getParent().resolve(ReviewPreparator.FINISH).toFile();
+        final File pointsFile = jsonFile.toPath().getParent().resolve(ReviewPreparator.POINTS).toFile();
         if (!compileFile.exists()) {
             final String name = jsonFile.getName();
             final String pdflatex = "pdflatex " + name.substring(0, name.length() - 5);
@@ -47,6 +50,12 @@ public abstract class ReviewPreparator {
                     pdflatexWithComments
                 ),
                 finishFile
+            );
+            ReviewPreparator.writeScriptFile(
+                List.of(
+                    "java -jar ../../../../theseshelper.jar -m REVIEW -v true -i " + name
+                ),
+                pointsFile
             );
         }
     }

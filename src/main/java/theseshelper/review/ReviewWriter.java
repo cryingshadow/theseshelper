@@ -77,6 +77,7 @@ public abstract class ReviewWriter {
         }
         if (evaluation.alternative() != null && !evaluation.alternative().isBlank()) {
             writer.write(evaluation.alternative());
+            writer.write("\n");
             return;
         }
         switch (evaluation.evaluationMode()) {

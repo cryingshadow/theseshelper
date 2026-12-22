@@ -23,6 +23,8 @@ public abstract class SpellChecker {
                 .directory(directory)
                 .command(
                     "java",
+                    "-Djdk.xml.totalEntitySizeLimit=1000000",
+                    "-Djdk.xml.entityExpansionLimit=10000",
                     "-jar",
                     "..\\..\\..\\..\\spella.jar",
                     SpellChecker.REDUCED,
